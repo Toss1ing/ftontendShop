@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <title></title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__container container">
+            <div class="site-header__left">
+                <a class="site-header__logo" href="#">
+                    <img class="site-header__logo-image" src="assets/logo/logo2.png" alt="logo to shop">
+                </a>
+                <button class="site-header__catalog-button">
+                    <span class="site-header__catalog-icon">
+                       <i class="fa-brands fa-sistrix"></i>
+                    </span>
+                    <span class="site-header__catalog-text">Catalog</span>
+                </button>
+            </div>
+
+            <div class="site-header__search">
+                <form class="site-header__search-form" method="get">
+                    <label>
+                        <input id="search-input" class="site-header__search-input" type="search" placeholder="Search product" />
+                    </label>
+                </form>
+            </div>
+
+            <div class="site-header__actions">
+                <a class="site-header__action" href="#">
+                    <span class="site-header__icon">
+                        <i class="fa-brands fa-opencart"></i>
+                    </span>
+                    <span class="site-header__text">Cart</span>
+                </a>
+                <a class="site-header__action" href="#">
+                    <span class="site-header__icon">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+                    <span class="site-header__text">Sign In</span>
+                </a>
+            </div>
+            <button class="site-header__more-button" type="button" aria-label="More actions">
+                <i class="fa-solid fa-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalog">
+            <div class="catalog__toolbar container">
+                <div class="catalog__filters" role="group" aria-label="Product filters">
+                    <button class="catalog__filter-button" id="all-filter-button" type="button" data-filter="all">
+                        All
+                    </button>
+                    <button class="catalog__filter-button" type="button" id="favorite-filter-button" data-filter="favorite">
+                        Favorite
+                    </button>
+                    <button class="catalog__filter-button" id="comparison-filter-button" type="button" data-filter="comparison">
+                        Comparison
+                    </button>
+                </div>
+
+                <label class="catalog__checkbox">
+                    <input class="catalog__checkbox-input" type="checkbox" id="show-hidden-checkbox">
+                    <span class="catalog__checkbox-box"></span>
+                    <span class="catalog__checkbox-text">Show hidden</span>
+                </label>
+            </div>
+
+            <div class="catalog__grid container" id="product-grid"></div>
+        </section>
+    </main>
+
+    <script src="js/products.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
