@@ -28,22 +28,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('.catalog__filter-button');
 
     const checkboxButton = document.getElementById('show-hidden-checkbox');
+
+    const productGrid = document.getElementById('product-grid');
+
     checkboxButton.checked = showHidden;
 
     syncFilterButtons(filterButtons);
-    renderProducts(getFilteredProducts());
-    bindCardButtons();
+    updateUi();
+
+    productGrid.addEventListener('click', (event) => {
+       const button = event.target.closest('.product-card__action-button') ;
+
+       if(!button) {
+           return
+       }
+
+       const card = button.closest('.product-card');
+       const productId = card.dataset.id;
+       const actionType = button.dataset.action;
+
+       if(actionType === FILTER.FAVORITE) {
+           toggleFavoriteButton(productId);
+       }
+       if(actionType === FILTER.COMPARISON) {
+            toggleComparisonButton(productId);
+       }
+
+       if(actionType === FILTER.HIDDEN) {
+           toggleHiddenButton(productId);
+       }
+
+       updateUi(searchInput.value);
+    });
 
     filterButtons.forEach((button) => {
        button.addEventListener('click', () => {
           currentFilter = button.dataset.filter;
-          console.log(currentFilter);
           saveCurrentFilter();
           syncFilterButtons(filterButtons);
 
-          const filteredProducts = getFilteredProducts(searchInput.value);
-          renderProducts(filteredProducts);
-          bindCardButtons();
+          updateUi(searchInput.value);
        });
     });
 
@@ -52,59 +76,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     searchInput.addEventListener('input', (event) => {
-        let filteredProducts;
         if(event.target.value.length > 3) {
-            filteredProducts = getFilteredProducts(event.target.value);
+            updateUi(event.target.value);
         } else {
-            filteredProducts = getFilteredProducts();
+            updateUi()
         }
-
-        renderProducts(filteredProducts);
-        bindCardButtons();
     });
 
     checkboxButton.addEventListener('change', (event) => {
         showHidden = event.target.checked;
         saveHiddenCheckboxState();
 
-        const filteredProducts = getFilteredProducts(searchInput.value);
-        renderProducts(filteredProducts);
-        bindCardButtons();
+        updateUi(searchInput.value);
     });
 });
 
-function bindCardButtons() {
-    const cardButtons =
-        document.querySelectorAll('.product-card__action-button');
-
-    cardButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-            const card = button.closest('.product-card');
-            const productId = card.dataset.id;
-            const actionType = button.dataset.action;
-
-
-            if(actionType === FILTER.FAVORITE) {
-                toggleFavoriteButton(productId);
-                button.classList.toggle('product-card__favorite-button--active')
-            }
-            if(actionType === FILTER.COMPARISON) {
-                toggleComparisonButton(productId);
-                button.classList.toggle('product-card__comparison-button--active')
-            }
-
-            if(actionType === FILTER.HIDDEN) {
-                toggleHiddenButton(productId);
-                button.classList.toggle('product-card__hidden-button--active')
-            }
-
-            const searchInput = document.getElementById('search-input');
-            const filteredProducts = getFilteredProducts(searchInput.value);
-
-            renderProducts(filteredProducts);
-            bindCardButtons();
-        });
-    });
+function updateUi(searchValue = '') {
+    const filteredProducts = getFilteredProducts(searchValue);
+    renderProducts(filteredProducts);
 }
 
 function loadFavorites() {

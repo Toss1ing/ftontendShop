@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="src/assets/css/style.css">
     <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
@@ -11,14 +11,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <title></title>
+    <title>Phone shop</title>
 </head>
 <body>
     <header class="site-header">
         <div class="site-header__container container">
             <div class="site-header__left">
                 <a class="site-header__logo" href="#">
-                    <img class="site-header__logo-image" src="assets/logo/logo2.png" alt="logo to shop">
+                    <img class="site-header__logo-image" src="src/assets/images/logo2.png" alt="logo to shop">
                 </a>
                 <button class="site-header__catalog-button">
                     <span class="site-header__catalog-icon">
@@ -79,13 +79,60 @@
             </div>
 
             <div class="catalog__grid container" id="product-grid"></div>
+
+            <template id="product-card-template">
+                <article class="product-card " data-id="">
+                    <div class="product-card__image-wrapper">
+                        <img class="product-card__image" src="" alt=""/>
+                        <div class="product-card__actions">
+                            <button
+                                    class="product-card__action-button product-card__favorite-button"
+                                    type="button"
+                                    data-action="favorite"
+                            >
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+                            <button
+                                    class="product-card__action-button product-card__comparison-button"
+                                    type="button"
+                                    data-action="comparison"
+                            >
+                                <i class="fa-solid fa-scale-unbalanced"></i>
+                            </button>
+                            <button
+                                    class="product-card__action-button product-card__hidden-button"
+                                    type="button"
+                                    data-action="hidden"
+                            >
+                                <i class="fa-solid fa-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-card__content">
+                        <h3 class="product-card__price"></h3>
+                        <div class="product-card__title"></div>
+                        <p class="product-card__description"></p>
+                        <div class="product-card__footer">
+                            <div class="product-card__rating"></div>
+                        </div>
+                        <div class="product-card__add-button">
+                            <button class="product-card__button" type="button">
+                                <i class="fa-brands fa-opencart"></i>
+                                <span class="product-card__button-text">
+                                        Add to card
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </template>
         </section>
     </main>
 
-    <script src="js/products.js"></script>
-    <script src="js/utils.js"></script>
-    <script src="js/catalog.js"></script>
-    <script src="js/app.js"></script>
+    <script src="src/assets/js/products.js"></script>
+    <script src="src/assets/js/utils.js"></script>
+    <script src="src/assets/js/catalog.js"></script>
+    <script src="src/assets/js/app.js"></script>
 
 </body>
 </html>

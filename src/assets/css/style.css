@@ -204,7 +204,7 @@ h3 {
     justify-content: space-between;
     gap: 15px;
     margin-bottom: 20px;
-    padding: 0!important;
+    padding: 0;
 }
 
 .catalog__filters {
@@ -314,18 +314,19 @@ h3 {
     border: 1px solid #bdbdbd;
     border-radius: 10px;
     cursor: pointer;
-    padding: 10px;
+    padding: 16px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-    transition: box-shadow 0.25s ease;
+    transition: box-shadow 0.25s ease, transform 0.5s ease-out;
     max-width: 400px;
 }
 
 .product-card--hidden {
-    opacity: 50%;
+    opacity: 0.5;
 }
 
 .product-card:hover {
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+    transform: translateY(-3px);
 }
 
 .product-card__image-wrapper {
@@ -334,31 +335,62 @@ h3 {
     align-items: center;
     justify-content: center;
     min-height: 220px;
-    padding: 16px;
 }
 
-.product-card__favorite-button,
-.product-card__comparison-button,
-.product-card__hidden-button {
+.product-card__actions {
     position: absolute;
-    right: 0;
-    font-size: 15px;
-    background-color: transparent;
+    top: 20px;
+    right: -3px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.product-card__action-button {
+    width: 25px;
+    height: 25px;
     border: none;
-    color: #595959;
+    border-radius: 50%;
+    background-color: #f1f1f1;
+    color: #7a7a7a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease,
+            transform 0.3s ease,
+            background-color 0.3s ease,
+            color 0.3s ease;
+}
+
+.product-card__action-button i {
+    display: block;
+    line-height: 1;
+    font-size: 15px;
+}
+
+.product-card:hover .product-card__action-button {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
 }
 
 .product-card__favorite-button {
-    top: 20px;
+    transition-delay: 0s;
 }
 
 .product-card__comparison-button {
-    top: 45px;
+    transition-delay: 0.05s;
 }
 
 .product-card__hidden-button {
-    top: 70px;
+    transition-delay: 0.1s;
 }
 
 .product-card__favorite-button:hover,
@@ -388,6 +420,17 @@ h3 {
     object-fit: contain;
 }
 
+.product-card__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease-out;
+}
+
+.product-card:hover .product-card__content {
+    transform: translateY(-12px);
+}
+
 .product-card__category {
     font-size: 14px;
 }
@@ -401,16 +444,37 @@ h3 {
 
 .product-card__description {
     font-size: 12px;
+    text-align: center;
 }
 
 .product-card__footer {
+    margin: 10px 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 10px;
 }
 
 .product-card__rating {
     font-size: 14px;
+}
+
+.product-card__add-button {
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease,
+            transform 0.3s ease-out;
+}
+
+.product-card:hover .product-card__add-button {
+    max-height: 30px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
 .product-card__button {
@@ -422,11 +486,15 @@ h3 {
     transition: background-color 0.3s ease;
 }
 
-.product-card__button:hover {
-    background-color: rgb(192, 15, 1);
+.product-card__button i {
+    color:#ffffff;
 }
 
-.product-card__button-icon {
+.product-card__button:hover {
+    background-color: rgb(170, 9, 0);
+}
+
+.product-card__button-text {
     color: #ffffff;
 }
 
@@ -439,24 +507,24 @@ h3 {
     align-items: center;
 }
 
-.product-card__rating-stars {
+.rating {
     position: relative;
     display: inline-flex;
     line-height: 1;
     font-size: 14px;
 }
 
-.product-card__rating-stars__base,
-.product-card__rating-stars__fill {
+.rating__base,
+.rating__fill {
     display: inline-block;
     gap: 2px;
 }
 
-.product-card__rating-stars__base {
+.rating__base {
     color: #d3d3d3;
 }
 
-.product-card__rating-stars__fill {
+.rating__fill {
     position: absolute;
     top: 0;
     left: 0;
