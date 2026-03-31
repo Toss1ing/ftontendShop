@@ -13,9 +13,9 @@ const HIDDEN_STORAGE_KEY = 'hiddenProducts';
 const FILTER_STORAGE_KEY = 'currentFilter';
 const HIDDEN_CHECKBOX_STORAGE_KEY = 'checkboxState'
 
-const favoriteProducts = new Set(loadFavorites());
-const comparisonProducts = new Set(loadComparison());
-const hiddenProducts = new Set(loadHidden());
+const favoriteProducts = new Set(loadFromStorage(FAVORITE_STORAGE_KEY));
+const comparisonProducts = new Set(loadFromStorage(COMPARISON_STORAGE_KEY));
+const hiddenProducts = new Set(loadFromStorage(HIDDEN_STORAGE_KEY));
 
 let currentFilter = loadCurrentFilter();
 let showHidden = loadCurrentHiddenCheckboxState();
@@ -96,35 +96,21 @@ function updateUi(searchValue = '') {
     renderProducts(filteredProducts);
 }
 
-function loadFavorites() {
-    const storedFavorite = localStorage.getItem(FAVORITE_STORAGE_KEY);
+function loadFromStorage(key) {
+    const storedValue = localStorage.getItem(key);
 
     try {
-        return JSON.parse(storedFavorite);
-    } catch (error) {
-        console.log(error.message);
+        return JSON.parse(storedValue);
+    } catch {
         return [];
     }
 }
 
-function loadComparison() {
-    const storedComparison = localStorage.getItem(COMPARISON_STORAGE_KEY);
-
-    try {
-        return JSON.parse(storedComparison);
-    } catch (error) {
-        return [];
-    }
-}
-
-function loadHidden() {
-    const storedHidden = localStorage.getItem(HIDDEN_STORAGE_KEY);
-
-    try {
-        return JSON.parse(storedHidden);
-    } catch (error) {
-        return [];
-    }
+function saveToStorage(key, value) {
+    localStorage.setItem(
+        key,
+        JSON.stringify([...value])
+    );
 }
 
 function loadCurrentFilter() {
@@ -152,27 +138,6 @@ function saveCurrentFilter() {
         FILTER_STORAGE_KEY,
         currentFilter
     );
-}
-
-function saveFavorite() {
-    localStorage.setItem(
-        FAVORITE_STORAGE_KEY,
-        JSON.stringify([...favoriteProducts])
-    );
-}
-
-function saveComparison() {
-    localStorage.setItem(
-        COMPARISON_STORAGE_KEY,
-        JSON.stringify([...comparisonProducts])
-    );
-}
-
-function saveHidden() {
-    localStorage.setItem(
-        HIDDEN_STORAGE_KEY,
-        JSON.stringify([...hiddenProducts])
-    )
 }
 
 function saveHiddenCheckboxState() {

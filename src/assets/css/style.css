@@ -324,10 +324,6 @@ h3 {
     opacity: 0.5;
 }
 
-.product-card:hover {
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
-    transform: translateY(-3px);
-}
 
 .product-card__image-wrapper {
     position: relative;
@@ -357,28 +353,12 @@ h3 {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(10px);
-    transition:
-            opacity 0.3s ease,
-            visibility 0.3s ease,
-            transform 0.3s ease,
-            background-color 0.3s ease,
-            color 0.3s ease;
 }
 
 .product-card__action-button i {
     display: block;
     line-height: 1;
     font-size: 15px;
-}
-
-.product-card:hover .product-card__action-button {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
 }
 
 .product-card__favorite-button {
@@ -424,11 +404,6 @@ h3 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: transform 0.3s ease-out;
-}
-
-.product-card:hover .product-card__content {
-    transform: translateY(-12px);
 }
 
 .product-card__category {
@@ -461,20 +436,6 @@ h3 {
 .product-card__add-button {
     display: flex;
     justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition:
-            opacity 0.3s ease,
-            visibility 0.3s ease,
-            transform 0.3s ease-out;
-}
-
-.product-card:hover .product-card__add-button {
-    max-height: 30px;
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
 }
 
 .product-card__button {
@@ -553,6 +514,55 @@ h3 {
 
 
 @media (min-width: 1024px) {
+
+    .product-card__action-button {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(10px);
+        transition:
+                opacity 0.3s ease,
+                visibility 0.3s ease,
+                transform 0.3s ease,
+                background-color 0.3s ease,
+                color 0.3s ease;
+    }
+
+    .product-card:hover .product-card__action-button {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .product-card__add-button {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition:
+                opacity 0.3s ease,
+                visibility 0.3s ease,
+                transform 0.3s ease-out;
+    }
+
+    .product-card:hover .product-card__add-button {
+        max-height: 30px;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .product-card:hover {
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+        transform: translateY(-3px);
+    }
+
+    .product-card__content {
+        transition: transform 0.3s ease-out;
+    }
+
+    .product-card:hover .product-card__content {
+        transform: translateY(-12px);
+    }
+
     .site-header__container {
         padding-top: 10px;
         padding-bottom: 10px;

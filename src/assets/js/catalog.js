@@ -71,9 +71,7 @@ function getFilteredProducts(searchValue = '') {
         return filteredProducts;
     }
 
-    return filteredProducts.filter((product) => {
-        product.title.toLowerCase().includes(normalValue);
-    })
+    return filteredProducts.filter((product) => product.title.toLowerCase().includes(normalValue));
 }
 
 function renderProducts(productList) {
