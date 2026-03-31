@@ -16,7 +16,7 @@ function toggleFavoriteButton (productId) {
         favoriteProducts.add(productId);
     }
 
-    saveFavorite();
+    saveToStorage(FAVORITE_STORAGE_KEY, favoriteProducts);
 }
 
 function toggleComparisonButton(productId) {
@@ -26,7 +26,7 @@ function toggleComparisonButton(productId) {
         comparisonProducts.add(productId);
     }
 
-    saveComparison();
+    saveToStorage(COMPARISON_STORAGE_KEY, comparisonProducts);
 }
 
 function toggleHiddenButton(productId) {
@@ -36,5 +36,5 @@ function toggleHiddenButton(productId) {
         hiddenProducts.add(productId);
     }
 
-    saveHidden();
+    saveToStorage(HIDDEN_STORAGE_KEY, hiddenProducts);
 }

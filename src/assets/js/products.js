@@ -7,7 +7,7 @@ const products = [
         price: 129,
         currency: 'USD',
         rating: 2.4,
-        image: 'assets/data/iphone13.jpg'
+        image: 'src/assets/images/iphone13.jpg'
     },
     {
         id: 'p_002',
@@ -17,7 +17,7 @@ const products = [
         price: 149,
         currency: 'USD',
         rating: 4.7,
-        image: 'assets/data/iphone13pro.webp'
+        image: 'src/assets/images/iphone13pro.webp'
     },
     {
         id: 'p_003',
@@ -27,7 +27,7 @@ const products = [
         price: 159,
         currency: 'USD',
         rating: 4.4,
-        image: 'assets/data/iphone14.jpeg'
+        image: 'src/assets/images/iphone14.jpeg'
     },
     {
         id: 'p_004',
@@ -37,7 +37,7 @@ const products = [
         price: 189,
         currency: 'USD',
         rating: 4.8,
-        image: 'assets/data/iphone14pro.webp'
+        image: 'src/assets/images/iphone14pro.webp'
     },
     {
         id: 'p_005',
@@ -47,7 +47,7 @@ const products = [
         price: 219,
         currency: 'USD',
         rating: 4.6,
-        image: 'assets/data/iphone15.jpeg'
+        image: 'src/assets/images/iphone15.jpeg'
 
     },
     {
@@ -58,7 +58,7 @@ const products = [
         price: 249,
         currency: 'USD',
         rating: 4.9,
-        image: 'assets/data/iphone15pro.jpeg'
+        image: 'src/assets/images/iphone15pro.jpeg'
     },
     {
         id: 'p_007',
@@ -68,7 +68,7 @@ const products = [
         price: 139,
         currency: 'USD',
         rating: 4.3,
-        image: 'assets/data/samsungGalaxyS22.jpeg'
+        image: 'src/assets/images/samsungGalaxyS22.jpeg'
     },
     {
         id: 'p_008',
@@ -78,7 +78,7 @@ const products = [
         price: 169,
         currency: 'USD',
         rating: 4.6,
-        image: 'assets/data/samsungGalaxyS23.jpeg'
+        image: 'src/assets/images/samsungGalaxyS23.jpeg'
     },
     {
         id: 'p_009',
@@ -88,7 +88,7 @@ const products = [
         price: 199,
         currency: 'USD',
         rating: 4.8,
-        image: 'assets/data/samsungGalaxyS24.jpeg'
+        image: 'src/assets/images/samsungGalaxyS24.jpeg'
     },
     {
         id: 'p_010',
@@ -98,7 +98,7 @@ const products = [
         price: 119,
         currency: 'USD',
         rating: 4.2,
-        image: 'assets/data/samsungGalaxyA54.jpeg'
+        image: 'src/assets/images/samsungGalaxyA54.jpeg'
     },
     {
         id: 'p_011',
@@ -108,7 +108,7 @@ const products = [
         price: 149,
         currency: 'USD',
         rating: 4.4,
-        image: 'assets/data/googlePixel7.jpeg'
+        image: 'src/assets/images/googlePixel7.jpeg'
     },
     {
         id: 'p_012',
@@ -118,7 +118,7 @@ const products = [
         price: 179,
         currency: 'USD',
         rating: 4.6,
-        image: 'assets/data/googlePixel8.jpeg'
+        image: 'src/assets/images/googlePixel8.jpeg'
     },
     {
         id: 'p_013',
@@ -128,7 +128,7 @@ const products = [
         price: 229,
         currency: 'USD',
         rating: 4.7,
-        image: 'assets/data/googlePixel8Pro.jpeg'
+        image: 'src/assets/images/googlePixel8Pro.jpeg'
     },
     {
         id: 'p_014',
@@ -138,7 +138,7 @@ const products = [
         price: 99,
         currency: 'USD',
         rating: 4.0,
-        image: 'assets/data/xiaomiRedmiNote12.jpeg'
+        image: 'src/assets/images/xiaomiRedmiNote12.jpeg'
     },
     {
         id: 'p_015',
@@ -148,6 +148,6 @@ const products = [
         price: 159,
         currency: 'USD',
         rating: 4.3,
-        image: "assets/data/xiaomi13.jpeg"
+        image: "src/assets/images/xiaomi13.jpeg"
     },
 ];
